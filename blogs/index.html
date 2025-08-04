@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Atharv Ramesh</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .blog-index {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        .page-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        .blog-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .category-filter {
+            padding: 0.5rem 1rem;
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .category-filter:hover,
+        .category-filter.active {
+            background: #3b82f6;
+            color: white;
+        }
+        .published-posts {
+            margin-bottom: 4rem;
+        }
+        .coming-soon-posts {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e5e7eb;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .blog-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .blog-card.coming-soon {
+            opacity: 0.7;
+            border: 2px dashed #e5e7eb;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .blog-date {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .blog-category {
+            padding: 0.25rem 0.75rem;
+            background: #e0f2fe;
+            color: #0277bd;
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: 9999px;
+        }
+        .blog-category.audio { background: #fef3e2; color: #ea580c; }
+        .blog-category.computer-vision { background: #f0f9ff; color: #0369a1; }
+        .blog-category.edge-ai { background: #ecfdf5; color: #059669; }
+        .blog-category.medical-ai { background: #fdf2f8; color: #be185d; }
+        .blog-category.nlp { background: #f3e8ff; color: #7c3aed; }
+        .blog-category.career { background: #fff7ed; color: #c2410c; }
+        .blog-title {
+            margin-bottom: 1rem;
+        }
+        .blog-title a {
+            color: #1f2937;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+        .blog-title a:hover {
+            color: #3b82f6;
+        }
+        .blog-excerpt {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .blog-read-more {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .blog-read-more:hover {
+            color: #1d4ed8;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html">Atharv Ramesh</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#publications" class="nav-link">Publications</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="../index.html#blogs" class="nav-link">Blogs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="blog-index" style="margin-top: 70px;">
+        <a href="../index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <header class="page-header">
+            <h1 class="page-title">Technical Blog</h1>
+            <p class="page-subtitle">
+                Sharing insights from my research in machine learning, computer vision, and audio processing. 
+                From competition-winning solutions to real-world industry applications.
+            </p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Published Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Coming Soon</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Topics Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2024</div>
+                <div class="stat-label">Active Since</div>
+            </div>
+        </div>
+
+        <div class="blog-categories">
+            <button class="category-filter active" data-category="all">All Posts</button>
+            <button class="category-filter" data-category="audio">Audio Processing</button>
+            <button class="category-filter" data-category="computer-vision">Computer Vision</button>
+            <button class="category-filter" data-category="edge-ai">Edge AI</button>
+            <button class="category-filter" data-category="medical-ai">Medical AI</button>
+            <button class="category-filter" data-category="nlp">NLP</button>
+            <button class="category-filter" data-category="career">Career</button>
+        </div>
+
+        <section class="published-posts">
+            <h2 class="section-title">📚 Published Posts</h2>
+            <div class="blogs-grid">
+                <!-- Published Blog 1 -->
+                <article class="blog-card" data-category="audio">
+                    <div class="blog-meta">
+                        <span class="blog-date">May 2024</span>
+                        <span class="blog-category audio">Audio Processing</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="spcup2024-winner.html">🏆 Winning ICASSP SP CUP 2024: ROBOVOX Speaker Verification Challenge</a>
+                    </h3>
+                    <p class="blog-excerpt">Deep dive into our first-place solution for far-field speaker verification on mobile robots. Learn about our Enhanced Res2Net architecture, strategic data augmentation, and speech enhancement techniques that led to victory at ICASSP 2024 in Seoul, South Korea.</p>
+                    <a href="spcup2024-winner.html" class="blog-read-more">Read Full Post →</a>
+                </article>
+
+                <!-- Published Blog 2 -->
+                <article class="blog-card" data-category="computer-vision">
+                    <div class="blog-meta">
+                        <span class="blog-date">March 2024</span>
+                        <span class="blog-category computer-vision">Computer Vision</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="transunet-cosmic-rays.html">🔬 TransUNet for Cosmic Ray Detection: Transformers in Astronomical Image Segmentation</a>
+                    </h3>
+                    <p class="blog-excerpt">Exploring the application of transformer-based architectures for cosmic ray detection in astronomical images. Achieved 2% improvement in performance using a lightweight TransUNet model with 3% fewer parameters than baseline approaches.</p>
+                    <a href="transunet-cosmic-rays.html" class="blog-read-more">Read Full Post →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="coming-soon-posts">
+            <h2 class="section-title">🚀 Coming Soon</h2>
+            <div class="blogs-grid">
+                <!-- Coming Soon Blog 1 -->
+                <article class="blog-card coming-soon" data-category="edge-ai">
+                    <div class="blog-meta">
+                        <span class="blog-date">August 2024</span>
+                        <span class="blog-category edge-ai">Edge AI</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="#">Deploying Deep Learning Models on Qualcomm DSP: A Practical Guide</a>
+                    </h3>
+                    <p class="blog-excerpt">Insights from deploying machine learning solutions on Qualcomm SoCs for real-time automotive applications. Learn about ONNX quantization, cross-compilation, and optimizing models for edge devices in production environments.</p>
+                    <span class="blog-read-more">Coming Soon →</span>
+                </article>
+
+                <!-- Coming Soon Blog 2 -->
+                <article class="blog-card coming-soon" data-category="medical-ai">
+                    <div class="blog-meta">
+                        <span class="blog-date">July 2024</span>
+                        <span class="blog-category medical-ai">Medical AI</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="#">From Research to Publication: OCT Analysis with Foundational Models</a>
+                    </h3>
+                    <p class="blog-excerpt">Reflecting on the journey from winning competitions at ICIP 2023 to publishing research on retinal OCT analysis. Key insights on foundational models, GANs, and translating computer vision research to real-world medical impact.</p>
+                    <span class="blog-read-more">Coming Soon →</span>
+                </article>
+
+                <!-- Coming Soon Blog 3 -->
+                <article class="blog-card coming-soon" data-category="nlp">
+                    <div class="blog-meta">
+                        <span class="blog-date">June 2024</span>
+                        <span class="blog-category nlp">NLP</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="#">Plan-Guided Text Simplification: A Two-Stage Transformer Approach</a>
+                    </h3>
+                    <p class="blog-excerpt">Exploring document-level text simplification using RoBERTa for plan generation and custom transformer architectures. How strategic planning and operation-based approaches improved SARI scores by 20% in text simplification tasks.</p>
+                    <span class="blog-read-more">Coming Soon →</span>
+                </article>
+
+                <!-- Coming Soon Blog 4 -->
+                <article class="blog-card coming-soon" data-category="career">
+                    <div class="blog-meta">
+                        <span class="blog-date">September 2024</span>
+                        <span class="blog-category career">Career</span>
+                    </div>
+                    <h3 class="blog-title">
+                        <a href="#">Transitioning from Academia to Industry: My Journey at Netradyne</a>
+                    </h3>
+                    <p class="blog-excerpt">Reflections on moving from academic research at IIT Hyderabad to industry challenges in automotive AI. Lessons learned about scaling research solutions to production systems and the corporate world of machine learning.</p>
+                    <span class="blog-read-more">Coming Soon →</span>
+                </article>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: #f8fafc; border-radius: 8px;">
+            <h3>Subscribe for Updates</h3>
+            <p>Want to be notified when new posts are published? Feel free to reach out!</p>
+            <div style="margin-top: 1rem;">
+                <a href="mailto:atharv.ramesh2003@gmail.com" style="color: #3b82f6; text-decoration: none; font-weight: 500;">
+                    <i class="fas fa-envelope"></i> atharv.ramesh2003@gmail.com
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Category filtering
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const blogCards = document.querySelectorAll('.blog-card');
+
+        categoryFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                // Update active filter
+                categoryFilters.forEach(f => f.classList.remove('active'));
+                filter.classList.add('active');
+
+                const selectedCategory = filter.dataset.category;
+
+                // Filter blog cards
+                blogCards.forEach(card => {
+                    if (selectedCategory === 'all' || card.dataset.category === selectedCategory) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

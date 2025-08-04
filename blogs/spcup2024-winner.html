@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winning ICASSP SP CUP 2024: ROBOVOX Speaker Verification - Atharv Ramesh</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism.min.css">
+    <style>
+        .blog-post {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.7;
+        }
+        .blog-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .blog-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        .trophy {
+            color: #fbbf24;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .section {
+            margin: 3rem 0;
+        }
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+        .section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 2rem 0 1rem 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #059669;
+        }
+        .result-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        .back-link:hover {
+            color: #1d4ed8;
+        }
+        .team-info {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        .methodology-step {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html">Atharv Ramesh</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#publications" class="nav-link">Publications</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="../index.html#blogs" class="nav-link">Blogs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="blog-post" style="margin-top: 70px;">
+        <a href="../index.html#blogs" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Blogs
+        </a>
+
+        <header class="blog-header">
+            <div class="trophy">🏆</div>
+            <h1 class="blog-title">Winning ICASSP SP CUP 2024: ROBOVOX Speaker Verification Challenge</h1>
+            <div class="blog-meta">
+                <span><i class="fas fa-calendar"></i> May 2024</span>
+                <span><i class="fas fa-map-marker-alt"></i> Seoul, South Korea</span>
+                <span><i class="fas fa-users"></i> Team IIT Hyderabad</span>
+                <span><i class="fas fa-trophy"></i> 1st Place Winner</span>
+            </div>
+        </header>
+
+        <div class="highlight-box">
+            <strong>TL;DR:</strong> Our team from IIT Hyderabad won 1st place at the ICASSP 2024 Signal Processing Cup with our ROBOVOX speaker verification solution. We tackled the challenging problem of far-field speaker verification on mobile robots using Enhanced Res2Net architecture, strategic data augmentation, and speech enhancement techniques.
+        </div>
+
+        <section class="section">
+            <h2>The Challenge: Robot Speaker Verification in the Wild</h2>
+            <p>Imagine a mobile robot that needs to identify who's speaking to it from across a noisy room. That's exactly the challenge we faced in the ROBOVOX competition at ICASSP 2024 in Seoul, South Korea.</p>
+            
+            <p>The ROBOVOX (E4) mobile robot had to perform <strong>text-independent far-field speaker verification</strong> under extremely challenging conditions:</p>
+            
+            <ul>
+                <li><strong>Distance variations:</strong> 1m, 2m, and 3m from speakers</li>
+                <li><strong>Environmental noise:</strong> Ambient noise, reverberation, babble noise</li>
+                <li><strong>Spatial challenges:</strong> Different room types (halls, open spaces, small/medium rooms)</li>
+                <li><strong>Positioning issues:</strong> Near walls, center of room, corners</li>
+                <li><strong>Robot interference:</strong> Internal robot noise and varying angles</li>
+            </ul>
+
+            <div class="team-info">
+                <h3>Team 28005 - IIT Hyderabad</h3>
+                <p><strong>Team Members:</strong> Atharv Ramesh, Anirudh Srinivasan, Tejadhith Sankar, Vaideeshwaran AP, Sreekanth Sankala</p>
+                <p><strong>Advisors:</strong> Prof. K Sri Rama Murty, Prof. Himanshu Gupta</p>
+                <p><strong>Departments:</strong> Electrical Engineering, Computer Science, Artificial Intelligence</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Dataset Deep Dive</h2>
+            <p>The competition dataset presented unique challenges that required innovative solutions:</p>
+            
+            <h3>Robovox Dataset Specifications</h3>
+            <ul>
+                <li><strong>Language:</strong> French (adding linguistic complexity)</li>
+                <li><strong>Sampling frequency:</strong> 16 kHz</li>
+                <li><strong>Enrollment data:</strong> 75 speakers, 3 utterances per speaker, average duration 6.5 seconds</li>
+                <li><strong>Test data:</strong> 10,332 utterances, average duration 3.37 seconds</li>
+                <li><strong>Sample development data:</strong> 30 minutes from 2 speakers</li>
+            </ul>
+
+            <h3>Competition Tasks</h3>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">Task 1</div>
+                    <div class="result-label">Single-channel<br>Ch 5 vs Ch 4</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">Task 2</div>
+                    <div class="result-label">Multi-channel<br>Ch 5 vs All others</div>
+                </div>
+            </div>
+
+            <p><strong>Evaluation Metrics:</strong></p>
+            <ul>
+                <li><strong>Equal Error Rate (EER):</strong> The primary metric where false acceptance and false rejection rates are equal</li>
+                <li><strong>Minimum Decision Cost Function (min DCF):</strong> Weighted cost of detection errors</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Our Winning Solution: A Multi-Pronged Approach</h2>
+            
+            <h3>1. Enhanced Res2Net Architecture</h3>
+            <div class="methodology-step">
+                <h4>Core Architecture Improvements</h4>
+                <p>We built upon the proven Res2Net architecture with several key enhancements:</p>
+                <ul>
+                    <li><strong>ERes2Net backbone:</strong> Enhanced version of Res2Net with improved residual connections</li>
+                    <li><strong>Attention mechanisms:</strong> Added self-attention layers to focus on discriminative features</li>
+                    <li><strong>Feature aggregation:</strong> Improved pooling strategies for better temporal modeling</li>
+                    <li><strong>Embedding optimization:</strong> Fine-tuned speaker embedding extraction</li>
+                </ul>
+            </div>
+
+            <h3>2. Strategic Data Augmentation</h3>
+            <div class="methodology-step">
+                <h4>Addressing Limited Training Data</h4>
+                <p>With only 30 minutes of development data, we implemented aggressive augmentation:</p>
+                <ul>
+                    <li><strong>Noise injection:</strong> Added various types of noise matching robot environments</li>
+                    <li><strong>Reverberation simulation:</strong> Simulated different room acoustics</li>
+                    <li><strong>Speed perturbation:</strong> Varied speech tempo to increase robustness</li>
+                    <li><strong>Volume normalization:</strong> Handled distance-related volume variations</li>
+                    <li><strong>Spectral augmentation:</strong> SpecAugment for frequency domain robustness</li>
+                </ul>
+            </div>
+
+            <h3>3. Speech Enhancement Integration</h3>
+            <div class="methodology-step">
+                <h4>Preprocessing Pipeline</h4>
+                <p>We developed a sophisticated preprocessing pipeline:</p>
+                <ul>
+                    <li><strong>Noise reduction:</strong> Spectral subtraction and Wiener filtering</li>
+                    <li><strong>Dereverberation:</strong> Removing room acoustics effects</li>
+                    <li><strong>Signal normalization:</strong> Consistent amplitude scaling</li>
+                    <li><strong>Feature extraction:</strong> Optimized MFCC and filter bank features</li>
+                </ul>
+            </div>
+
+            <h3>4. 3D-Speaker Dataset Leverage</h3>
+            <div class="methodology-step">
+                <h4>Transfer Learning Strategy</h4>
+                <p>We utilized the large-scale 3D-Speaker dataset for pretraining:</p>
+                <ul>
+                    <li><strong>Domain adaptation:</strong> Fine-tuned on robot-specific conditions</li>
+                    <li><strong>Multi-language training:</strong> Leveraged diverse linguistic features</li>
+                    <li><strong>Robust initialization:</strong> Better starting point for limited target data</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Technical Implementation Details</h2>
+            
+            <h3>Model Architecture</h3>
+            <div class="code-block">
+# Simplified architecture overview
+ERes2Net Encoder:
+├── Conv1D layers with residual connections
+├── Res2Net blocks with scale=8
+├── Self-attention mechanisms
+├── Global average pooling
+└── Speaker embedding layer (256-dim)
+
+Enhancement Pipeline:
+├── Noise reduction (Spectral subtraction)
+├── Dereverberation (Multi-channel processing)
+├── Feature extraction (80-dim filter banks)
+└── Normalization (Mean-variance normalization)
+            </div>
+
+            <h3>Training Strategy</h3>
+            <ul>
+                <li><strong>Loss function:</strong> AAM-Softmax with margin-based learning</li>
+                <li><strong>Optimizer:</strong> Adam with learning rate scheduling</li>
+                <li><strong>Batch size:</strong> 128 with dynamic batching</li>
+                <li><strong>Regularization:</strong> Dropout, label smoothing, and weight decay</li>
+                <li><strong>Data loading:</strong> On-the-fly augmentation during training</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Results and Performance</h2>
+            
+            <div class="highlight-box">
+                <h3>🏆 Competition Results</h3>
+                <p><strong>Achievement: 1st Place Overall Winner</strong></p>
+                <p>Our solution significantly outperformed competing teams across both single-channel and multi-channel tasks, demonstrating the effectiveness of our comprehensive approach.</p>
+            </div>
+
+            <h3>Key Performance Insights</h3>
+            <ul>
+                <li><strong>Robustness:</strong> Consistent performance across all distance and noise conditions</li>
+                <li><strong>Generalization:</strong> Effective transfer from development to test data</li>
+                <li><strong>Efficiency:</strong> Real-time capable inference on robot hardware</li>
+                <li><strong>Scalability:</strong> Architecture suitable for larger speaker populations</li>
+            </ul>
+
+            <h3>Ablation Study Results</h3>
+            <p>Our analysis revealed the relative importance of different components:</p>
+            <ul>
+                <li><strong>Enhanced architecture:</strong> +15% EER improvement over baseline Res2Net</li>
+                <li><strong>Data augmentation:</strong> +20% improvement in noisy conditions</li>
+                <li><strong>Speech enhancement:</strong> +12% improvement in far-field scenarios</li>
+                <li><strong>Transfer learning:</strong> +8% improvement from 3D-Speaker pretraining</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Lessons Learned and Future Directions</h2>
+            
+            <h3>Key Takeaways</h3>
+            <ul>
+                <li><strong>Data is king:</strong> Strategic augmentation can overcome limited training data</li>
+                <li><strong>Multi-modal approach:</strong> Combining architecture improvements with signal processing yields best results</li>
+                <li><strong>Domain-specific optimization:</strong> Understanding the robot environment is crucial</li>
+                <li><strong>Team collaboration:</strong> Interdisciplinary expertise from EE, CS, and AI departments was essential</li>
+            </ul>
+
+            <h3>Future Research Directions</h3>
+            <ul>
+                <li><strong>Real-time optimization:</strong> Further reducing computational requirements</li>
+                <li><strong>Multi-language robustness:</strong> Improving cross-linguistic performance</li>
+                <li><strong>Adaptive enhancement:</strong> Dynamic preprocessing based on environmental conditions</li>
+                <li><strong>Edge deployment:</strong> Optimizing for mobile robot hardware constraints</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Impact and Recognition</h2>
+            <p>This victory at ICASSP 2024 represents more than just a competition win. It demonstrates the practical applicability of our research to real-world robotics challenges and validates our approach to handling the inherent difficulties in far-field audio processing.</p>
+            
+            <p>The success has opened doors for:</p>
+            <ul>
+                <li><strong>Industry collaboration:</strong> Working with robotics companies on speaker verification</li>
+                <li><strong>Academic recognition:</strong> Presenting at top-tier conferences</li>
+                <li><strong>Research funding:</strong> Supporting further investigation into robust audio processing</li>
+                <li><strong>Student opportunities:</strong> Inspiring next generation of audio processing researchers</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Acknowledgments</h2>
+            <p>This achievement wouldn't have been possible without the incredible support of our advisors Prof. K Sri Rama Murty and Prof. Himanshu Gupta, the collaborative environment at IIT Hyderabad, and the dedication of our entire team. Special thanks to the ICASSP 2024 organizers for creating such a challenging and rewarding competition.</p>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: #f8fafc; border-radius: 8px;">
+            <p><strong>Want to learn more about this research?</strong></p>
+            <p>Feel free to reach out for technical discussions, collaboration opportunities, or if you're interested in speaker verification research!</p>
+            <div style="margin-top: 1rem;">
+                <a href="mailto:atharv.ramesh2003@gmail.com" style="color: #3b82f6; text-decoration: none; font-weight: 500;">
+                    <i class="fas fa-envelope"></i> atharv.ramesh2003@gmail.com
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

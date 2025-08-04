@@ -1,0 +1,282 @@
+ROBOVOX Speaker Verification Challenge
+Signal Processing Cup
+ICASSP 2024, Seoul, South Korea
+Atharv Ramesh1,2, Anirudh Srinivasan1,3, Tejadhith Sankar1,2,
+Vaideeshwaran AP2, Sreekanth Sankala2, K Sri Rama Murty2,
+Himanshu Gupta 4
+PresentingAuthors1
+DepartmentofElectricalEngineering2,ComputerScienceandEngineering3,Artificial
+Intelligence4
+IndianInstituteofTechnologyHyderabad
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 1/20
+Table of Contents
+Robovox Challenge
+Problem Description
+Evaluation Dataset
+Background
+Speaker Verification Pipeline
+Solution Approaches
+Enhanced Res2Net Architecture
+3D-Speaker Dataset
+Further Attempts
+Data Augmentation
+Speech Enhancement
+Summary and Future work
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 2/20
+Problem Description
+Text Independent Far Field Speaker Verification
+Robovox (E4): a mobile robot
+Challenges
+Ambient noise, Reverberation, Babble noise, Far-field speech
+1m, 2m, and 3m. Hall, Open space, Small and medium rooms.
+Near the wall, Center of the room, or corner.
+Robot internal noise, Angle between speaker and robot
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 3/20
+Task1: Far-field single-channel tracks: Ch 5 vs Ch 4
+Task2: Far-field multi-channel tracks: Ch 5 vs. All excluding Ch 5
+Evaluation Metrics
+Minimum Decision Cost Function (min DCF)
+Equal Error Rate (EER)
+Evaluation Dataset
+Robovox Dataset - Conversations between robot and speakers
+Sampling frequency: 16000, Language: French
+Enrollment - No.of Speakers: 75, Utts per speaker: 3, Avg dur: 6.5 sec
+Test - No.of utterances: 10332, Avg duration: 3.37 sec
+Sample Data - 30 minutes of data from 2 speakers
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 4/20
+Evaluation Metrics
+Minimum Decision Cost Function (min DCF)
+Equal Error Rate (EER)
+Evaluation Dataset
+Robovox Dataset - Conversations between robot and speakers
+Sampling frequency: 16000, Language: French
+Enrollment - No.of Speakers: 75, Utts per speaker: 3, Avg dur: 6.5 sec
+Test - No.of utterances: 10332, Avg duration: 3.37 sec
+Sample Data - 30 minutes of data from 2 speakers
+Task1: Far-field single-channel tracks: Ch 5 vs Ch 4
+Task2: Far-field multi-channel tracks: Ch 5 vs. All excluding Ch 5
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 4/20
+Evaluation Dataset
+Robovox Dataset - Conversations between robot and speakers
+Sampling frequency: 16000, Language: French
+Enrollment - No.of Speakers: 75, Utts per speaker: 3, Avg dur: 6.5 sec
+Test - No.of utterances: 10332, Avg duration: 3.37 sec
+Sample Data - 30 minutes of data from 2 speakers
+Task1: Far-field single-channel tracks: Ch 5 vs Ch 4
+Task2: Far-field multi-channel tracks: Ch 5 vs. All excluding Ch 5
+Evaluation Metrics
+Minimum Decision Cost Function (min DCF)
+Equal Error Rate (EER)
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 4/20
+Spectrograms
+Channel 4
+Channel 5
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 5/20
+Speaker Embedding Extractor
+Frame-level encoder: DNN, CNN, ResNet, Transformer encoders, etc.
+Stats pooling: Mean, Standard deviation (Equal importance to all
+frames), Self-attention (Relative importance to the frames), etc
+Basic Pipeline of Speaker Verification
+Speaker Verification
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 6/20
+Frame-level encoder: DNN, CNN, ResNet, Transformer encoders, etc.
+Stats pooling: Mean, Standard deviation (Equal importance to all
+frames), Self-attention (Relative importance to the frames), etc
+Basic Pipeline of Speaker Verification
+Speaker Verification Speaker Embedding Extractor
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 6/20
+Basic Pipeline of Speaker Verification
+Speaker Verification Speaker Embedding Extractor
+Frame-level encoder: DNN, CNN, ResNet, Transformer encoders, etc.
+Stats pooling: Mean, Standard deviation (Equal importance to all
+frames), Self-attention (Relative importance to the frames), etc
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 6/20
+Enhanced Res2Net Architecture
+ERes2Net: An Enhanced Res2Net with Local and Global Feature
+Fusion for Speaker Verification
+Overview of the enhanced Res2Net framework
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 7/20
+ERes2Net Architecture: Key Features
+Attentively fuses the local and global information
+
+x i = 1
+ i
+
+y = K (x ) i = 2
+i i i
+
+K (x +y ) i ≥ 2
+i i i−1
+U = tanh(W ·g(W ([x ,y ])))
+2 1 i i−1
+
+K (x ) i = 1
+ i i
+
+y = K ((U(x ,y )+1)·x ) i > 1
+i i i i−1 i
+
+Local feature fusion +(1−U(x i ,y i−1 ))·y i−1 ))
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 8/20
+ERes2Net Architecture: Key Features
+Global feature fusion
+Architecture
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 9/20
+System Specifications
+Feature Extraction:
+80 dim Log-Mel Filter Bank energies
+25 ms window size, 10 ms shift
+3 sec cropped/padded utterances
+Data Augmentation:
+RIRS(room impulse response), MUSAN (additive noise)
+speed perturbation (0.9,1,1.1)
+Optimization
+Loss Function : Angular Additive Margin Softmax (AAM-Softmax)
+margin 0.3
+scale : 32
+SGD with momentum (0.2), Weight Decay (1e-4)
+Cosine annealing Scheduler with linear warm-up schedule
+Cosine Similarity for scoring
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 10/20
+3D-Speaker: Both 16 kHz & 48 kHz sampled signal
+Multi-device, Multi-distance, and Multi-dialect
+Distance: 0.1 meter to 4 meter
+Dialect: 13 Chinese Dialects
+Devices: 8 devices
+10000 speakers, Around 1124 hours of speech
+Combination of Far Field and Near-field speech
+Training Dataset
+VoxCeleb: 16 kHz sampled signal
+Celebrity interviews in YouTube: 16 kHz sampled signal
+7000 speakers, Around 2000 hours of speech
+Gender balanced data
+CN-Celeb: 16 kHz sampled signal
+Chinese Speaker Recognition Corpus
+3000 Chinese celebrities and 1200+ hours of speech
+Gender balanced data
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 11/20
+Training Dataset
+VoxCeleb: 16 kHz sampled signal
+Celebrity interviews in YouTube: 16 kHz sampled signal
+7000 speakers, Around 2000 hours of speech
+Gender balanced data
+CN-Celeb: 16 kHz sampled signal
+Chinese Speaker Recognition Corpus
+3000 Chinese celebrities and 1200+ hours of speech
+Gender balanced data
+3D-Speaker: Both 16 kHz & 48 kHz sampled signal
+Multi-device, Multi-distance, and Multi-dialect
+Distance: 0.1 meter to 4 meter
+Dialect: 13 Chinese Dialects
+Devices: 8 devices
+10000 speakers, Around 1124 hours of speech
+Combination of Far Field and Near-field speech
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 11/20
+VoxCeleb dataset contains more of near-field data
+3D Speaker dataset includes a significant amount of far-field data
+Performance Evaluation - Training Dataset influence
+Multichannel Data used as Validation
+ERes2Net model trained with different data sets
+Performance on Channel 5 - Channel 5 is better with VoxCeleb data
+Performance on Channel 5 - Channel 4 is better with 3D-speaker data
+Enrollment - Test VoxCeleb CN-Celeb 3D Speaker
+Channel 5 - Channel 5 4.05 5.2 7.57
+Channel 5 - Channel 4 12.4 14.71 10.77
+Table: Performance evaluation on RoboVox data
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 12/20
+Performance Evaluation - Training Dataset influence
+Multichannel Data used as Validation
+ERes2Net model trained with different data sets
+Performance on Channel 5 - Channel 5 is better with VoxCeleb data
+Performance on Channel 5 - Channel 4 is better with 3D-speaker data
+Enrollment - Test VoxCeleb CN-Celeb 3D Speaker
+Channel 5 - Channel 5 4.05 5.2 7.57
+Channel 5 - Channel 4 12.4 14.71 10.77
+Table: Performance evaluation on RoboVox data
+VoxCeleb dataset contains more of near-field data
+3D Speaker dataset includes a significant amount of far-field data
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 12/20
+t-SNE Plots
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 13/20
+Better clustering
+Voxceleb: Channel 5
+3D-Speaker: Channel-4
+t-SNE Plots
+No. of Speakers = 8
+Utterance per speaker = 40
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 14/20
+t-SNE Plots
+No. of Speakers = 8
+Utterance per speaker = 40
+Better clustering
+Voxceleb: Channel 5
+3D-Speaker: Channel-4
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 14/20
+Performance Evaluation - Model influence
+Processing spectral magnitude features (Log-Mel filterbank energies)
+ECAPA, SEResNet34V2, ERes2Net
+Direct processing of wave samples
+wavLM self-supervised model pre-trained with 94k hours of speech.
+ECAPA model as backend classifier on wavLM representations
+Evaluation Type wavLM ECAPA SEResNet34V2 ERes2Net
+5 vs 5 6.16 7.14 7.2 5.9
+5 vs 3 14.6 14.2 14.1 11.2
+5 vs 4 17.7 17.1 16.8 12.8
+Table: Performance evaluation on RoboVox data
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 15/20
+Score Normalisation Results
+Adaptive Score Normalisation
+Table: EER and EER (after score norm)
+Model EER Avg MinDCF
+ERes2Net Large 11.22 0.63
+ERes2Net Large (after) 9.93 0.59
+Significant improvement observed in multi-channel data
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 16/20
+Score Fusion
+Table: EER and MinDCF Performance of different model on Multichannel Data
+S.No Model
+EER MinDCF(Day) MinDCF(Night) AvgMinDCF
+1 ERes2Net-Large 10.77 0.40 0.99 0.69
+2 ERes2Net-base 11.91 0.45 0.99 0.72
+3 ResNet34 11.54 0.41 0.90 0.65
+4 ECAPA-TDNN 11.76 0.44 0.99 0.72
+5 CAM++ 10.61 0.41 0.912 0.66
+Fusion(All) 9.33 0.35 0.92 0.63
+Fusion (1+3+5) 9.26 0.35 0.809 0.57
+Day (P = 0.8,C = 1,C = 20)
+target Miss FA
+Night (P = 0.01,C = 10,C = 100)
+target Miss FA
+Note: Scoring is done here after centering
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 17/20
+Data Augmentation & Speech Enhancement
+Speech enhancement as a preprocessing step
+Facebook denoiser, CMGAN, TVCN
+Speech enhancement on clean data acts as identity transformation
+Performance on noisy data: ≈ 13%
+Data augmentation to mimic the RoboVox challenge
+Estimate channel 4 data from channel 5
+x [n]=h[n]∗x [n]+v[n] (1)
+4 5
+Use hˆ[n], vˆ[n] and generate augmented noisy sample
+xˆ [n]=hˆ[n]∗x [n]+vˆ[n] (2)
+4 5
+Include xˆ [n] in the training data.
+4
+Wiener Filter Approach: 11.7% (+1%)
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 18/20
+Summary & Future work
+Summary
+Features: Log-Mel filter bank energies
+Speaker embedding extractor: ERes2Net architecture
+Training database: 3D-speaker database with 10,000 speakers
+Score normalization & Speech enhancement as preprocessor
+Future work
+Speech Enhancement: De-noising followed by de-reverberation models
+Data Augmentation: Optimal estimation of channel 4 from channel 5
+Distance and Device invariant features: Adversarial Training to learn it
+(metadata available in 3D-Speaker Dataset)
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 19/20
+Thank You
+Any Questions?
+Team28005 (IITHyderabad) ROBOVOXFar-FieldSpeakerVerification 15thApril 20/20

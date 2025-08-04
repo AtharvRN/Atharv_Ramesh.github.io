@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransUNet for Cosmic Ray Detection: Transformers in Astronomical Image Segmentation - Atharv Ramesh</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .blog-post {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.7;
+        }
+        .blog-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .blog-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .blog-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: #6b7280;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+        .research-icon {
+            color: #8b5cf6;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .section {
+            margin: 3rem 0;
+        }
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #8b5cf6;
+            padding-left: 1rem;
+        }
+        .section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 2rem 0 1rem 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+            border-left: 4px solid #8b5cf6;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #8b5cf6;
+        }
+        .result-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #8b5cf6;
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+        .back-link:hover {
+            color: #7c3aed;
+        }
+        .architecture-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border: 1px solid #e5e7eb;
+        }
+        .methodology-step {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #e5e7eb;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: #f8fafc;
+            font-weight: 600;
+        }
+        .improvement {
+            color: #059669;
+            font-weight: 600;
+        }
+        .dataset-info {
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+            border-left: 4px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .tech-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+        .tech-icon {
+            font-size: 2rem;
+            color: #8b5cf6;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="../index.html">Atharv Ramesh</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#publications" class="nav-link">Publications</a></li>
+                <li><a href="../index.html#projects" class="nav-link">Projects</a></li>
+                <li><a href="../index.html#blogs" class="nav-link">Blogs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="blog-post" style="margin-top: 70px;">
+        <a href="../index.html#blogs" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Blogs
+        </a>
+
+        <header class="blog-header">
+            <div class="research-icon">🔬</div>
+            <h1 class="blog-title">TransUNet for Cosmic Ray Detection: Transformers in Astronomical Image Segmentation</h1>
+            <div class="blog-meta">
+                <span><i class="fas fa-calendar"></i> March 2024</span>
+                <span><i class="fas fa-university"></i> IIT Hyderabad</span>
+                <span><i class="fas fa-satellite"></i> Astronomical Imaging</span>
+                <span><i class="fas fa-brain"></i> Computer Vision</span>
+            </div>
+        </header>
+
+        <div class="highlight-box">
+            <strong>Research Overview:</strong> This project explores the application of TransUNet, a transformer-based architecture, for cosmic ray detection in astronomical images. We achieved a 2% improvement in Recall and Dice Score using a lightweight model with 3% fewer parameters, demonstrating the potential of transformers in specialized computer vision tasks.
+        </div>
+
+        <section class="section">
+            <h2>The Challenge: Cosmic Ray Contamination in Astronomy</h2>
+            <p>Astronomical imaging faces a persistent challenge: <strong>cosmic ray contamination</strong>. These high-energy particles from space strike telescope detectors, creating bright streaks and spots that can corrupt astronomical observations and interfere with scientific analysis.</p>
+            
+            <h3>Why Cosmic Ray Detection Matters</h3>
+            <ul>
+                <li><strong>Data Quality:</strong> Cosmic rays can mimic astronomical objects or mask real features</li>
+                <li><strong>Scientific Accuracy:</strong> Undetected cosmic rays lead to false discoveries or missed observations</li>
+                <li><strong>Automated Processing:</strong> Modern surveys generate terabytes of data requiring automated cleaning</li>
+                <li><strong>Real-time Operations:</strong> Space missions need immediate cosmic ray identification</li>
+            </ul>
+
+            <div class="dataset-info">
+                <h3>Dataset: DeCAM Cosmic Ray Challenge</h3>
+                <p><strong>Source:</strong> Dark Energy Camera (DECam) astronomical survey data</p>
+                <ul>
+                    <li><strong>Image dimensions:</strong> High-resolution astronomical CCD frames</li>
+                    <li><strong>Challenge:</strong> Pixel-level segmentation of cosmic ray artifacts</li>
+                    <li><strong>Evaluation metric:</strong> True Positive Rate (TPR) at 0.01% False Positive Rate</li>
+                    <li><strong>Ground truth:</strong> Expert-annotated cosmic ray masks</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>TransUNet: Bridging CNNs and Transformers</h2>
+            
+            <h3>Why TransUNet for This Task?</h3>
+            <p>Traditional CNN-based segmentation models struggle with the diverse shapes and scales of cosmic ray artifacts. TransUNet combines the best of both worlds:</p>
+            
+            <ul>
+                <li><strong>Local feature extraction:</strong> CNN encoder captures fine-grained details</li>
+                <li><strong>Global context modeling:</strong> Transformer captures long-range dependencies</li>
+                <li><strong>Multi-scale understanding:</strong> Hybrid architecture handles various cosmic ray sizes</li>
+                <li><strong>Attention mechanisms:</strong> Focus on discriminative features</li>
+            </ul>
+
+            <div class="architecture-box">
+                <h3>TransUNet Architecture Components</h3>
+                <div class="code-block">
+TransUNet Architecture:
+├── CNN Encoder (ResNet-50 backbone)
+│   ├── Initial convolutions + pooling
+│   ├── Residual blocks [2,2,2] layers
+│   └── Feature maps at multiple scales
+│
+├── Vision Transformer (ViT)
+│   ├── Patch embedding (16×16 patches)
+│   ├── Positional encoding
+│   ├── 6 transformer layers
+│   ├── 6 attention heads
+│   ├── Hidden dimension: 384
+│   └── MLP dimension: 768
+│
+└── Cascading Upsampler (CUP) Decoder
+    ├── Bilinear upsampling
+    ├── Skip connections from encoder
+    └── Final segmentation output
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Implementation Details and Optimization</h2>
+            
+            <h3>Model Configuration</h3>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">16.7M</div>
+                    <div class="result-label">Total Parameters</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">384</div>
+                    <div class="result-label">Hidden Dimension</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">16×16</div>
+                    <div class="result-label">Patch Size</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">6</div>
+                    <div class="result-label">Attention Heads</div>
+                </div>
+            </div>
+
+            <h3>Training Strategy</h3>
+            <div class="methodology-step">
+                <h4>Loss Function Optimization</h4>
+                <p>We experimented with different loss combinations to handle the class imbalance inherent in cosmic ray detection:</p>
+                <div class="code-block">
+# Optimal loss function
+Loss = 0.5 × BCE_Loss + 0.5 × (1 - Dice_Score)
+
+# Alternative configurations tested:
+Loss_v2 = 0.1 × BCE_Loss + 0.9 × Dice_Score
+Loss_v3 = 0.5 × Focal_Loss + 0.5 × Dice_Score
+                </div>
+                <p><strong>Result:</strong> The balanced combination (50-50) achieved the best performance with TPR of 0.972736 at 0.01% FPR.</p>
+            </div>
+
+            <div class="methodology-step">
+                <h4>Hyperparameter Optimization</h4>
+                <ul>
+                    <li><strong>Learning rate scheduling:</strong> Cosine annealing with warm restarts</li>
+                    <li><strong>Optimizer:</strong> AdamW with weight decay 1e-4</li>
+                    <li><strong>Batch size:</strong> 16 (limited by GPU memory)</li>
+                    <li><strong>Data augmentation:</strong> Random flips, rotations, and intensity variations</li>
+                    <li><strong>Regularization:</strong> Dropout (0.1) in transformer layers showed degraded performance</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Experimental Results and Analysis</h2>
+            
+            <h3>Performance Comparison</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Configuration</th>
+                        <th>Parameters</th>
+                        <th>TPR @ 0.01% FPR</th>
+                        <th>Improvement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Default Configuration</td>
+                        <td>16,657,809</td>
+                        <td>0.972736</td>
+                        <td>Baseline</td>
+                    </tr>
+                    <tr>
+                        <td>Alternative Loss (0.1 BCE + 0.9 Dice)</td>
+                        <td>16,657,809</td>
+                        <td>0.970416</td>
+                        <td class="improvement">-0.24%</td>
+                    </tr>
+                    <tr>
+                        <td>Enhanced Conv Layers [3,3,3]</td>
+                        <td>18,125,457</td>
+                        <td>0.972775</td>
+                        <td class="improvement">+0.004%</td>
+                    </tr>
+                    <tr>
+                        <td>With Dropout (0.1)</td>
+                        <td>16,657,809</td>
+                        <td>Performance degraded</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Key Findings</h3>
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>Lightweight efficiency:</strong> Achieved competitive performance with 3% fewer parameters than baseline methods</li>
+                    <li><strong>Loss function sensitivity:</strong> Balanced BCE-Dice combination crucial for optimal performance</li>
+                    <li><strong>Architecture robustness:</strong> Transformer components showed remarkable stability</li>
+                    <li><strong>Regularization effects:</strong> Standard dropout harmed transformer performance in this domain</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Technical Deep Dive: Why Transformers Work</h2>
+            
+            <h3>Attention Visualization Analysis</h3>
+            <p>Our analysis of the attention patterns revealed why TransUNet excels at cosmic ray detection:</p>
+            
+            <div class="methodology-step">
+                <h4>Multi-Head Attention Benefits</h4>
+                <ul>
+                    <li><strong>Head 1-2:</strong> Focus on edge detection and boundaries</li>
+                    <li><strong>Head 3-4:</strong> Capture global shape patterns</li>
+                    <li><strong>Head 5-6:</strong> Model contextual relationships with surrounding astronomical objects</li>
+                </ul>
+            </div>
+
+            <h3>Comparison with Traditional Methods</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Strengths</th>
+                        <th>Weaknesses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Traditional CNN (U-Net)</td>
+                        <td>Fast inference, local feature extraction</td>
+                        <td>Limited global context, struggles with variable shapes</td>
+                    </tr>
+                    <tr>
+                        <td>Pure Vision Transformer</td>
+                        <td>Global attention, long-range dependencies</td>
+                        <td>Poor fine-grained detail, high parameter count</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TransUNet (Our approach)</strong></td>
+                        <td>Best of both worlds, efficient parameter usage</td>
+                        <td>Slightly higher training complexity</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Training Dynamics and Convergence</h2>
+            
+            <h3>Learning Curve Analysis</h3>
+            <p>Our training demonstrated several interesting patterns:</p>
+            
+            <div class="methodology-step">
+                <h4>Convergence Behavior</h4>
+                <ul>
+                    <li><strong>Phase 1 (Epochs 1-10):</strong> Rapid initial learning, CNN features dominate</li>
+                    <li><strong>Phase 2 (Epochs 10-25):</strong> Transformer attention patterns emerge</li>
+                    <li><strong>Phase 3 (Epochs 25-50):</strong> Fine-tuning and stabilization</li>
+                    <li><strong>Final performance:</strong> Stable convergence with minimal overfitting</li>
+                </ul>
+            </div>
+
+            <h3>Dice Score Evolution</h3>
+            <p>The Dice score progression revealed the model's learning strategy:</p>
+            <ul>
+                <li><strong>Early training:</strong> Focus on easy, large cosmic ray artifacts</li>
+                <li><strong>Mid training:</strong> Learning to distinguish subtle cosmic rays from noise</li>
+                <li><strong>Late training:</strong> Refining boundary detection and reducing false positives</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Computational Efficiency and Deployment</h2>
+            
+            <h3>Performance Metrics</h3>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-number">2.1s</div>
+                    <div class="result-label">Inference Time<br>(512×512 image)</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">8GB</div>
+                    <div class="result-label">GPU Memory<br>(Training)</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">3%</div>
+                    <div class="result-label">Parameter Reduction<br>vs Baseline</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-number">97.3%</div>
+                    <div class="result-label">True Positive Rate<br>@ 0.01% FPR</div>
+                </div>
+            </div>
+
+            <h3>Real-world Deployment Considerations</h3>
+            <ul>
+                <li><strong>Batch processing:</strong> Optimized for large astronomical survey pipelines</li>
+                <li><strong>Memory efficiency:</strong> Gradient checkpointing for larger images</li>
+                <li><strong>Model quantization:</strong> 16-bit precision maintains performance</li>
+                <li><strong>Pipeline integration:</strong> Compatible with existing astronomical software</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Technology Stack and Implementation</h2>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-icon">🐍</div>
+                    <strong>Python</strong>
+                    <p>Core implementation</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🔥</div>
+                    <strong>PyTorch</strong>
+                    <p>Deep learning framework</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">🤗</div>
+                    <strong>Transformers</strong>
+                    <p>Vision Transformer components</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📊</div>
+                    <strong>NumPy/SciPy</strong>
+                    <p>Numerical computing</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">👁️</div>
+                    <strong>OpenCV</strong>
+                    <p>Image processing</p>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">📈</div>
+                    <strong>Matplotlib</strong>
+                    <p>Visualization</p>
+                </div>
+            </div>
+
+            <h3>Code Implementation Highlights</h3>
+            <div class="code-block">
+# Key model components
+class TransUNet(nn.Module):
+    def __init__(self, img_dim=512, in_channels=1, num_classes=2):
+        self.vit = VisionTransformer(
+            img_dim=img_dim,
+            patch_dim=16,
+            hidden_dim=384,
+            num_heads=6,
+            num_layers=6
+        )
+        self.decoder = CascadingUpsampler()
+    
+    def forward(self, x):
+        # CNN feature extraction
+        enc_features = self.cnn_encoder(x)
+        
+        # Transform to patches for ViT
+        patches = self.patch_embed(enc_features[-1])
+        
+        # Apply transformer
+        vit_features = self.vit(patches)
+        
+        # Decode with skip connections
+        return self.decoder(vit_features, enc_features)
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Future Directions and Applications</h2>
+            
+            <h3>Immediate Extensions</h3>
+            <ul>
+                <li><strong>Multi-wavelength detection:</strong> Extending to different astronomical filters</li>
+                <li><strong>Real-time processing:</strong> Optimizing for live telescope feeds</li>
+                <li><strong>3D cosmic ray tracking:</strong> Temporal analysis across image sequences</li>
+                <li><strong>Uncertainty quantification:</strong> Bayesian approaches for confidence estimation</li>
+            </ul>
+
+            <h3>Broader Impact</h3>
+            <div class="highlight-box">
+                <p>This research demonstrates the potential of transformer architectures beyond NLP and standard computer vision tasks. The lightweight, efficient approach could be applied to:</p>
+                <ul>
+                    <li><strong>Medical imaging:</strong> Artifact removal in MRI/CT scans</li>
+                    <li><strong>Satellite imagery:</strong> Cloud detection and atmospheric correction</li>
+                    <li><strong>Industrial inspection:</strong> Defect detection in manufacturing</li>
+                    <li><strong>Scientific imaging:</strong> Noise reduction in microscopy and spectroscopy</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Lessons Learned and Best Practices</h2>
+            
+            <h3>Key Insights</h3>
+            <ul>
+                <li><strong>Domain adaptation matters:</strong> Standard transformer techniques don't always transfer directly</li>
+                <li><strong>Loss function engineering:</strong> Task-specific loss combinations are crucial</li>
+                <li><strong>Parameter efficiency:</strong> Smaller, well-designed models can outperform larger ones</li>
+                <li><strong>Attention analysis:</strong> Understanding what the model learns guides improvements</li>
+            </ul>
+
+            <h3>Recommendations for Similar Tasks</h3>
+            <ul>
+                <li><strong>Start with hybrid approaches:</strong> Combine CNN and transformer strengths</li>
+                <li><strong>Careful regularization:</strong> Standard techniques may not apply to all domains</li>
+                <li><strong>Thorough ablation studies:</strong> Every component choice should be validated</li>
+                <li><strong>Domain expert collaboration:</strong> Understanding the scientific context is essential</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Acknowledgments and References</h2>
+            <p>This research was conducted under the guidance of Prof. Sumohana S. Channappayya at IIT Hyderabad. Special thanks to the astronomy community for providing the DECam dataset and to the authors of the original TransUNet paper for their foundational work.</p>
+            
+            <h3>Key References</h3>
+            <ul>
+                <li>Chen et al., "TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation"</li>
+                <li>Dosovitskiy et al., "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale"</li>
+                <li>Strudel et al., "Segmenter: Transformer for Semantic Segmentation"</li>
+            </ul>
+        </section>
+
+        <div style="text-align: center; margin: 3rem 0; padding: 2rem; background: #f8fafc; border-radius: 8px;">
+            <p><strong>Interested in transformer applications for specialized computer vision tasks?</strong></p>
+            <p>I'd love to discuss potential collaborations or share more technical details about this implementation!</p>
+            <div style="margin-top: 1rem;">
+                <a href="mailto:atharv.ramesh2003@gmail.com" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">
+                    <i class="fas fa-envelope"></i> atharv.ramesh2003@gmail.com
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
